@@ -144,6 +144,14 @@
     } else if (approvedPhotoList) {
       approvedPhotoList.innerHTML = `<div class="notice">Could not load approved photos: ${escapeHTML(approvedGalleryResult.reason.message || "Unknown error")}</div>`;
     }
+
+    return {
+      guestsLoaded: guestResult.status === "fulfilled",
+      rsvpsLoaded: rsvpResult.status === "fulfilled",
+      errors: [guestResult, rsvpResult]
+        .filter((result) => result.status === "rejected")
+        .map((result) => result.reason.message || "Unknown error")
+    };
   }
 
   function getGuests() {
@@ -375,10 +383,23 @@
     missingInfoList.innerHTML = `<div class="notice">Loading missing information...</div>`;
     if (photoReviewList) photoReviewList.innerHTML = `<div class="notice">Loading photo review...</div>`;
     if (approvedPhotoList) approvedPhotoList.innerHTML = `<div class="notice">Loading approved photos...</div>`;
-    await loadData();
-    renderGuests();
-    renderDashboard();
-    renderMissingInfo();
+    const dataStatus = await loadData();
+    if (dataStatus.guestsLoaded) {
+      renderGuests();
+      renderMissingInfo();
+    } else {
+      missingInfoList.innerHTML = `<div class="notice">Could not load missing information.</div>`;
+    }
+
+    if (dataStatus.guestsLoaded && dataStatus.rsvpsLoaded) {
+      renderDashboard();
+    } else {
+      const accessHint = dataStatus.errors.includes("Unauthorized")
+        ? " Cloudflare Access did not authorize this request. Sign in at the protected site address, then reload this page."
+        : "";
+      dashboard.innerHTML = `<div class="notice">Could not load dashboard data: ${escapeHTML(dataStatus.errors.join(" "))}${escapeHTML(accessHint)}</div>`;
+    }
+
     if (photoReviewList && !photoReviewList.textContent.startsWith("Could not load")) renderPhotoReview();
     if (approvedPhotoList && !approvedPhotoList.textContent.startsWith("Could not load")) renderApprovedPhotos();
   }
