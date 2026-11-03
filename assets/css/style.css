@@ -710,3 +710,95 @@ th { color: var(--color-evergreen); font-size: 0.78rem; letter-spacing: 0.08em; 
   .timeline__item { grid-template-columns: 8rem 1fr; }
   .footer-grid { align-items: center; grid-template-columns: 1fr auto; text-align: left; }
 }
+
+/* Engagement photographs: generous crops, quiet framing, and room for the details. */
+.editorial-photo { margin: 0; overflow: hidden; background: var(--color-warm-beige); }
+.editorial-photo img { width: 100%; height: 100%; object-fit: cover; }
+.hero--portrait {
+  min-height: auto;
+  padding: 4rem 0 0;
+  grid-template-columns: minmax(0, 1fr);
+  background: var(--color-warm-beige);
+}
+.hero--portrait::before, .hero--portrait::after { display: none; }
+.hero--portrait .hero__content { grid-row: 1; padding: 2.75rem 0; }
+.hero--portrait .hero__logo { width: 105px; margin-bottom: 1.5rem; }
+.hero--portrait .hero__eyebrow { font-size: 0.7rem; letter-spacing: 0.18em; }
+.hero--portrait .hero__names {
+  font-family: var(--font-heading);
+  font-size: clamp(2.8rem, 7vw, 4.8rem);
+  font-weight: 500;
+  line-height: 1.02;
+  max-width: 580px;
+  margin-inline: auto;
+  text-wrap: balance;
+}
+.hero--portrait .hero__details { font-size: 0.85rem; font-weight: 500; margin-top: 1.5rem; }
+.hero--portrait .countdown { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; max-width: 360px; margin-top: 2rem; }
+.hero--portrait .countdown__item { background: transparent; border: 0; border-right: 1px solid rgba(47,79,63,0.2); border-radius: 0; box-shadow: none; padding: 0.25rem; }
+.hero--portrait .countdown__item:last-child { border-right: 0; }
+.hero--portrait .countdown__number { font-size: 2.25rem; font-weight: 500; }
+.hero--portrait .countdown__label { font-size: 0.6rem; margin-top: 0.6rem; }
+.hero--portrait .hero__actions { margin-top: 2rem; }
+.hero__portrait { min-width: 0; height: min(125vw, 650px); overflow: hidden; }
+.hero__portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+@keyframes heroPhotoReveal { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: no-preference) {
+  .hero__portrait { animation: heroPhotoReveal 1000ms 650ms ease both; }
+}
+.schedule-layout { display: grid; gap: 2rem; align-items: center; }
+.schedule-photo { aspect-ratio: 4 / 5; border-radius: 3px; }
+.schedule-layout .timeline__item { box-shadow: none; background: transparent; border-left-width: 1px; border-radius: 0; padding: 1rem 1.25rem; }
+.schedule-layout .timeline__item p { margin-bottom: 0; }
+.story-split { align-items: center; }
+.engagement-preview { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem; align-items: start; }
+.engagement-preview .gallery-photo { border-radius: 3px; box-shadow: none; }
+.engagement-preview .gallery-photo:first-child { grid-row: span 2; }
+.engagement-preview .gallery-photo:first-child img { aspect-ratio: 2 / 3; }
+.engagement-preview .gallery-photo:nth-child(2) { margin-top: 2rem; }
+.engagement-preview .gallery-photo:not(:first-child) img { aspect-ratio: 1; }
+.page-hero--portrait { padding: 2rem 0; text-align: left; }
+.page-hero__layout { display: grid; gap: 2rem; align-items: center; }
+.page-hero__copy { min-width: 0; padding-block: 1rem; }
+.page-hero__copy h1 { font-size: clamp(2.7rem, 5vw, 4.4rem); text-wrap: balance; }
+.page-hero__copy > p:last-child { margin-bottom: 0; max-width: 530px; }
+.page-hero__photo { height: 340px; border-radius: 3px; }
+.page-hero__photo img { object-position: center 40%; }
+
+@media (min-width: 860px) {
+  .wedding-details { background: var(--color-evergreen); }
+  .wedding-details .section-heading h2 { color: var(--color-cream); }
+  .wedding-details .section-heading .kicker { color: #F0BAA5; }
+  .wedding-details .section-heading::after { background: #F0BAA5; }
+  .wedding-details .info-card { background: var(--color-cream); }
+  .hero--portrait {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: clamp(2rem, 5vw, 6rem);
+    padding: 7rem max(2rem, calc((100vw - 1200px) / 2)) 3rem;
+  }
+  .hero--portrait .hero__content { grid-column: 1; width: 100%; max-width: 560px; padding-block: 1rem; }
+  .hero__portrait {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+    width: 100%;
+    max-width: 480px;
+    height: auto;
+    aspect-ratio: 2 / 3;
+    border-radius: 240px 240px 4px 4px;
+  }
+  .hero--portrait .hero__logo { width: 125px; }
+  .schedule-layout { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); }
+  .schedule-layout .timeline__item { grid-template-columns: 5.5rem minmax(0, 1fr); }
+  .page-hero--portrait { padding: 3rem 0; }
+  .page-hero__layout { grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 5rem; }
+  .page-hero__photo { height: 460px; }
+}
+@media (max-width: 639px) {
+  .hero--portrait { padding: 4rem 0 0; }
+  .page-hero--portrait.section { padding: 2rem 0; }
+  .hero--portrait .hero__content { width: calc(100% - 2.5rem); }
+  .hero--portrait .hero__names { font-size: clamp(2.8rem, 11vw, 4rem); }
+  .page-hero__photo { height: 360px; }
+  .schedule-photo { max-height: 480px; }
+}

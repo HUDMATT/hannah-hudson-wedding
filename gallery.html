@@ -12,13 +12,15 @@
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header"><nav class="nav container" aria-label="Primary navigation"><a class="nav__brand" href="index.html">H & H</a><button class="nav__toggle" type="button" aria-controls="primary-menu" aria-expanded="false"><span class="sr-only">Toggle navigation</span><span></span><span></span><span></span></button><ul class="nav__menu" id="primary-menu"><li><a href="index.html">Home</a></li><li><a href="rsvp.html">RSVP</a></li><li><a href="registry.html">Registry</a></li><li><a href="gallery.html" aria-current="page">Gallery</a></li><li><a href="admin.html">Admin</a></li></ul></nav></header>
     <main id="main" class="page-main">
-      <section class="page-hero section"><div class="container narrow"><p class="kicker">Gallery</p><h1>Moments we love</h1></div></section>
+      <section class="page-hero section page-hero--portrait"><div class="container page-hero__layout"><div class="page-hero__copy"><p class="kicker">Gallery</p><h1>Moments we love</h1></div>
+          <figure class="editorial-photo page-hero__photo"><img src="assets/img/optimized/DSC_5048-1440.webp" srcset="assets/img/optimized/DSC_5048-640.webp 640w, assets/img/optimized/DSC_5048-1440.webp 1440w" sizes="(min-width: 860px) 35vw, 100vw" alt="A black and white portrait of Hudson and Hannah together in a field" width="1440" height="2164" fetchpriority="high" decoding="async"></figure></div>
+      </section>
       <section class="section"><div class="container">
         <div class="section-heading"><p class="kicker">Engagement</p><h2>Before the wedding</h2></div>
         <div class="gallery-grid" data-gallery-section="engagement">
-          <button class="gallery-item photo-card photo-card--leaf" type="button"></button>
-          <button class="gallery-item photo-card photo-card--terracotta" type="button"></button>
-          <button class="gallery-item photo-card photo-card--navy" type="button"></button>
+          <button class="gallery-item gallery-photo" type="button" data-image-url="assets/img/optimized/DSC_4481-1440.webp" data-title="Beneath the trees" data-alt="Hudson and Hannah sharing a quiet moment beneath the trees"><img src="assets/img/optimized/DSC_4481-1440.webp" srcset="assets/img/optimized/DSC_4481-640.webp 640w, assets/img/optimized/DSC_4481-1440.webp 1440w" sizes="(min-width: 640px) 45vw, 100vw" alt="Hudson and Hannah sharing a quiet moment beneath the trees" width="1440" height="2164" loading="lazy" decoding="async"></button>
+          <button class="gallery-item gallery-photo" type="button" data-image-url="assets/img/optimized/DSC_4653-1440.webp" data-title="Together" data-alt="Hudson and Hannah smiling at each other on wooden steps"><img src="assets/img/optimized/DSC_4653-1440.webp" srcset="assets/img/optimized/DSC_4653-640.webp 640w, assets/img/optimized/DSC_4653-1440.webp 1440w" sizes="(min-width: 640px) 45vw, 100vw" alt="Hudson and Hannah smiling at each other on wooden steps" width="1440" height="2164" loading="lazy" decoding="async"></button>
+          <button class="gallery-item gallery-photo" type="button" data-image-url="assets/img/optimized/DSC_5275-1440.webp" data-title="Side by side" data-alt="Hudson and Hannah walking hand in hand through a field"><img src="assets/img/optimized/DSC_5275-1440.webp" srcset="assets/img/optimized/DSC_5275-640.webp 640w, assets/img/optimized/DSC_5275-1440.webp 1440w" sizes="(min-width: 640px) 45vw, 100vw" alt="Hudson and Hannah walking hand in hand through a field" width="1440" height="2164" loading="lazy" decoding="async"></button>
         </div>
       </div></section>
       <section class="section section--beige"><div class="container">
@@ -40,7 +42,6 @@
       <div class="lightbox" id="lightbox" hidden>
         <button class="lightbox__close" type="button" aria-label="Close image preview">×</button>
         <div class="lightbox__image" role="img" aria-label="Selected gallery photo"></div>
-        <p id="lightbox-title"></p>
       </div>
     </main>
     <footer class="site-footer"><p class="footer-names">Hudson & Hannah</p><p class="copyright">© 2026 Hudson Matthews & Hannah Martini.</p></footer>

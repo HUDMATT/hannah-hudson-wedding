@@ -39,7 +39,6 @@ function initLightbox() {
   lightbox.dataset.bound = "true";
 
   const image = lightbox.querySelector(".lightbox__image");
-  const title = lightbox.querySelector("#lightbox-title");
   const close = lightbox.querySelector(".lightbox__close");
 
   document.addEventListener("click", (event) => {
@@ -55,7 +54,6 @@ function initLightbox() {
       image.className = `lightbox__image ${Array.from(item.classList).filter((name) => name.startsWith("photo-card--")).join(" ")}`;
       image.setAttribute("aria-label", item.dataset.title || "Selected gallery placeholder");
     }
-    title.textContent = item.dataset.title || "Photo placeholder";
     lightbox.hidden = false;
     close.focus();
   });
@@ -92,7 +90,6 @@ function initGalleryFeed() {
       grid.innerHTML = data.assets.map((asset) => `
         <button class="gallery-item gallery-photo" type="button" data-image-url="${escapeHTML(asset.image_url)}" data-title="${escapeHTML(asset.title || "Wedding photo")}" data-alt="${escapeHTML(asset.alt_text || asset.title || "Wedding photo")}">
           <img src="${escapeHTML(asset.image_url)}" alt="${escapeHTML(asset.alt_text || asset.title || "Wedding photo")}" loading="lazy">
-          <span>${escapeHTML(asset.title || "Wedding photo")}</span>
         </button>
       `).join("");
       initLightbox();
