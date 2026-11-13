@@ -11,6 +11,7 @@ const entries = [
   "rsvp.html",
   "registry.html",
   "gallery.html",
+  "wedding-party.html",
   "admin.html",
   "guest-info.html",
   "upload.html",
