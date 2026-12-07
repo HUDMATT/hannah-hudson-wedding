@@ -7,6 +7,8 @@
   const guestSearchForm = $("#guest-search-form");
   const guestSearch = $("#guest-search");
   const dashboard = $("#rsvp-dashboard");
+  const rsvpTableBody = $("#rsvp-table-body");
+  const rsvpSearch = $("#rsvp-search");
   const linkSelect = $("#link-guest-select");
   const memberEditorList = $("#member-editor-list");
   const missingInfoList = $("#missing-info-list");
@@ -266,6 +268,55 @@
     `;
   }
 
+  function renderRsvpTable() {
+    const rsvpsByHousehold = new Map(getRsvps().map((rsvp) => [rsvp.householdId, rsvp]));
+    const query = rsvpSearch.value.trim().toLocaleLowerCase();
+    const rows = getGuests().map((guest) => ({
+      guest,
+      rsvp: rsvpsByHousehold.get(guest.id)
+    })).filter(({ guest, rsvp }) => [
+      guest.household,
+      guest.name,
+      guest.code,
+      ...(rsvp?.attendingMembers || []).map((member) => member.name),
+      rsvp?.plusOne?.name,
+      rsvp?.song,
+      rsvp?.notes,
+      rsvp?.status
+    ].join(" ").toLocaleLowerCase().includes(query));
+
+    if (!rows.length) {
+      rsvpTableBody.innerHTML = `<tr><td colspan="6">${getGuests().length ? "No RSVP details match your search." : "No households have been added yet."}</td></tr>`;
+      return;
+    }
+
+    rsvpTableBody.innerHTML = rows.map(({ guest, rsvp }) => {
+      const attendees = rsvp?.status === "attending"
+        ? [
+          ...(rsvp.attendingMembers || []).map((member) => `${member.name} (${member.type === "child" ? "child" : "adult"})`),
+          ...(rsvp.plusOne?.attending ? [`${rsvp.plusOne.name} (plus one)`] : [])
+        ]
+        : [];
+      const status = rsvp?.status === "attending"
+        ? "Attending"
+        : rsvp?.status === "declined" ? "Declined" : "No response";
+      const submittedAt = rsvp?.submittedAt
+        ? new Date(rsvp.submittedAt).toLocaleString()
+        : "";
+
+      return `
+        <tr>
+          <td data-label="Household"><strong>${escapeHTML(guest.household)}</strong><br>${escapeHTML(guest.name)}<br><small>${escapeHTML(guest.code)}</small></td>
+          <td data-label="Status">${status}</td>
+          <td data-label="Attending guests">${attendees.length ? attendees.map(escapeHTML).join("<br>") : "—"}</td>
+          <td data-label="Song request">${escapeHTML(rsvp?.song || "—")}</td>
+          <td data-label="Notes">${escapeHTML(rsvp?.notes || "—")}</td>
+          <td data-label="Last updated">${escapeHTML(submittedAt || "—")}</td>
+        </tr>
+      `;
+    }).join("");
+  }
+
   function renderMissingInfo() {
     const missingGuests = getGuests().map((guest) => ({
       ...guest,
@@ -415,11 +466,13 @@
 
     if (dataStatus.guestsLoaded && dataStatus.rsvpsLoaded) {
       renderDashboard();
+      renderRsvpTable();
     } else {
       const accessHint = dataStatus.errors.includes("Unauthorized")
         ? " Cloudflare Access did not authorize this request. Sign in at the protected site address, then reload this page."
         : "";
       dashboard.innerHTML = `<div class="notice">Could not load dashboard data: ${escapeHTML(dataStatus.errors.join(" "))}${escapeHTML(accessHint)}</div>`;
+      rsvpTableBody.innerHTML = `<tr><td colspan="6">Could not load RSVP details: ${escapeHTML(dataStatus.errors.join(" "))}${escapeHTML(accessHint)}</td></tr>`;
     }
 
     if (photoReviewList && !photoReviewList.textContent.startsWith("Could not load")) renderPhotoReview();
@@ -456,6 +509,7 @@
   });
 
   guestSearch.addEventListener("input", renderGuests);
+  rsvpSearch.addEventListener("input", renderRsvpTable);
   guestSearchForm.addEventListener("submit", (event) => {
     event.preventDefault();
     renderGuests();

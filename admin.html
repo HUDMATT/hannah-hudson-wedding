@@ -40,6 +40,23 @@
         </div>
       </section>
 
+      <section class="section">
+        <div class="container">
+          <div class="card household-card">
+            <div class="card-header">
+              <div><p class="kicker">Responses</p><h2>RSVP details</h2></div>
+            </div>
+            <label for="rsvp-search">Search RSVP details<input id="rsvp-search" type="search" placeholder="Household, guest, invite code..." autocomplete="off"></label>
+            <div class="table-wrap">
+              <table class="guest-table">
+                <thead><tr><th>Household</th><th>Status</th><th>Attending guests</th><th>Song request</th><th>Notes</th><th>Last updated</th></tr></thead>
+                <tbody id="rsvp-table-body" aria-live="polite"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section class="section section--beige">
         <div class="container">
           <details class="card missing-info-panel">
@@ -150,6 +167,6 @@
     </main>
     <footer class="site-footer"><p class="footer-names">Hudson & Hannah</p><p class="copyright">© 2026 Hudson Matthews & Hannah Martini.</p></footer>
     <script src="assets/js/main.js"></script>
-    <script src="assets/js/admin.js?v=primary-guest-count"></script>
+    <script src="assets/js/admin.js?v=rsvp-details-table"></script>
   </body>
 </html>
