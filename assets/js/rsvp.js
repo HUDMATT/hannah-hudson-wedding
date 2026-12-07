@@ -55,11 +55,20 @@
   }
 
   function getMembers(household) {
-    return household.members && household.members.length ? household.members : [{
-      id: "",
-      name: household.name,
-      type: "adult"
-    }];
+    const members = household.members || [];
+    const primaryName = String(household.name || "").trim();
+    if (!primaryName) return members;
+
+    const primaryKey = primaryName.replace(/\s+/g, " ").toLocaleLowerCase();
+    const existingPrimary = members.find((member) =>
+      member.name.trim().replace(/\s+/g, " ").toLocaleLowerCase() === primaryKey
+    );
+    return [
+      { id: existingPrimary?.id || "", name: primaryName, type: "adult" },
+      ...members.filter((member) =>
+        member.name.trim().replace(/\s+/g, " ").toLocaleLowerCase() !== primaryKey
+      )
+    ];
   }
 
   function setLoading(isLoading) {

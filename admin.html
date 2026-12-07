@@ -67,9 +67,10 @@
             <label>Address<textarea id="guest-address" rows="3"></textarea></label>
             <div class="form-grid"><label>Allowed plus ones<input id="guest-plusones" type="number" min="0" value="0"></label><label>Tags<input id="guest-tags" type="text" placeholder="family, rehearsal, VIP"></label></div>
             <fieldset class="member-editor">
-              <legend>Invited family members</legend>
+              <legend>Additional Invited Family Members</legend>
+              <p class="form-help">The primary guest is included automatically. Add other named invitees here.</p>
               <div id="member-editor-list"></div>
-              <button class="button button--ghost" type="button" id="add-member">Add Member</button>
+              <button class="button button--ghost" type="button" id="add-member">Add Family Member</button>
             </fieldset>
             <div class="button-row">
               <button class="button button--primary" type="submit">Save Guest</button>
@@ -149,6 +150,6 @@
     </main>
     <footer class="site-footer"><p class="footer-names">Hudson & Hannah</p><p class="copyright">© 2026 Hudson Matthews & Hannah Martini.</p></footer>
     <script src="assets/js/main.js"></script>
-    <script src="assets/js/admin.js?v=guest-search-submit"></script>
+    <script src="assets/js/admin.js?v=primary-guest-count"></script>
   </body>
 </html>

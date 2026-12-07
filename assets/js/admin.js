@@ -80,11 +80,33 @@
   }
 
   function getMembers(guest) {
-    const members = guest.members && guest.members.length ? guest.members : [guest.name];
-    return members.map((member) => {
+    const members = (guest.members || []).map((member) => {
       if (typeof member === "string") return { name: member, type: "adult" };
       return { id: member.id || "", name: member.name, type: member.type || "adult" };
     }).filter((member) => member.name);
+    const primaryName = String(guest.name || "").trim();
+    if (!primaryName) return members;
+
+    const primaryKey = primaryName.replace(/\s+/g, " ").toLocaleLowerCase();
+    const existingPrimary = members.find((member) =>
+      member.name.trim().replace(/\s+/g, " ").toLocaleLowerCase() === primaryKey
+    );
+    return [
+      { id: existingPrimary?.id || "", name: primaryName, type: "adult" },
+      ...members.filter((member) =>
+        member.name.trim().replace(/\s+/g, " ").toLocaleLowerCase() !== primaryKey
+      )
+    ];
+  }
+
+  function getAdditionalMembers(guest) {
+    const primaryKey = String(guest.name || "").trim().replace(/\s+/g, " ").toLocaleLowerCase();
+    return (guest.members || []).map((member) => {
+      if (typeof member === "string") return { name: member, type: "adult" };
+      return { id: member.id || "", name: member.name, type: member.type || "adult" };
+    }).filter((member) => member.name && (
+      !primaryKey || member.name.trim().replace(/\s+/g, " ").toLocaleLowerCase() !== primaryKey
+    ));
   }
 
   function getMissingFields(guest) {
@@ -105,7 +127,7 @@
     memberEditorList.innerHTML = editableMembers.map((member) => `
       <div class="member-row">
         <input class="member-id" type="hidden" value="${escapeHTML(member.id || "")}">
-        <label>Member name<input class="member-name" type="text" value="${escapeHTML(member.name)}" placeholder="Guest name"></label>
+        <label>Additional family member<input class="member-name" type="text" value="${escapeHTML(member.name)}" placeholder="Guest name"></label>
         <label>Type<select class="member-type">
           <option value="adult"${member.type !== "child" ? " selected" : ""}>Adult</option>
           <option value="child"${member.type === "child" ? " selected" : ""}>Child</option>
@@ -337,7 +359,7 @@
     $("#guest-address").value = guest.address || "";
     $("#guest-plusones").value = guest.plusOnes || 0;
     $("#guest-tags").value = guest.tags || "";
-    renderMemberEditor(getMembers(guest));
+    renderMemberEditor(getAdditionalMembers(guest));
     guestForm.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
@@ -363,7 +385,7 @@
       address: $("#guest-address").value.trim(),
       allowedPlusOnes: Number($("#guest-plusones").value || 0),
       tags: $("#guest-tags").value.trim(),
-      guests: members.length ? members : [{ name: primaryName, type: "adult" }]
+      guests: members
     };
   }
 
