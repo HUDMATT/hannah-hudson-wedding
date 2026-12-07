@@ -424,6 +424,23 @@ fieldset { border: 1px solid rgba(47, 79, 63, 0.16); border-radius: 14px; displa
 .admin-layout { align-items: start; }
 .admin-layout > .card { min-width: 0; }
 .registry-card { display: grid; gap: 0.8rem; }
+.registry-card--preferred { overflow: hidden; position: relative; }
+.registry-card__ribbon {
+  background: var(--color-evergreen);
+  box-shadow: 0 3px 10px rgba(31, 42, 68, 0.18);
+  color: white;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 0.45rem 3rem;
+  position: absolute;
+  right: -2rem;
+  text-align: center;
+  text-transform: uppercase;
+  top: 1.8rem;
+  transform: rotate(35deg);
+  white-space: nowrap;
+}
 .registry-card__icon {
   align-items: center;
   background: var(--color-warm-beige);
