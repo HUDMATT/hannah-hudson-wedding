@@ -300,6 +300,9 @@
       const status = rsvp?.status === "attending"
         ? "Attending"
         : rsvp?.status === "declined" ? "Declined" : "No response";
+      const statusClass = rsvp?.status === "attending"
+        ? "attending"
+        : rsvp?.status === "declined" ? "declined" : "pending";
       const submittedAt = rsvp?.submittedAt
         ? new Date(rsvp.submittedAt).toLocaleString()
         : "";
@@ -307,7 +310,7 @@
       return `
         <tr>
           <td data-label="Household"><strong>${escapeHTML(guest.household)}</strong><br>${escapeHTML(guest.name)}<br><small>${escapeHTML(guest.code)}</small></td>
-          <td data-label="Status">${status}</td>
+          <td data-label="Status"><span class="rsvp-status rsvp-status--${statusClass}">${status}</span></td>
           <td data-label="Attending guests">${attendees.length ? attendees.map(escapeHTML).join("<br>") : "—"}</td>
           <td data-label="Song request">${escapeHTML(rsvp?.song || "—")}</td>
           <td data-label="Notes">${escapeHTML(rsvp?.notes || "—")}</td>

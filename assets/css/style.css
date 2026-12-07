@@ -577,6 +577,27 @@ th, td { border-bottom: 1px solid rgba(47, 79, 63, 0.14); padding: 0.8rem; text-
 th { color: var(--color-evergreen); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; }
 .table-actions { display: flex; gap: 0.4rem; }
 .table-actions button { min-height: 34px; padding: 0.5rem 0.7rem; }
+.rsvp-status {
+  align-items: center;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  display: inline-flex;
+  font-size: 0.82rem;
+  font-weight: 700;
+  gap: 0.45rem;
+  padding: 0.3rem 0.65rem;
+  white-space: nowrap;
+}
+.rsvp-status::before {
+  background: currentColor;
+  border-radius: 50%;
+  content: "";
+  height: 0.5rem;
+  width: 0.5rem;
+}
+.rsvp-status--attending { background: rgba(47, 79, 63, 0.1); color: var(--color-evergreen); }
+.rsvp-status--declined { background: rgba(201, 106, 74, 0.12); color: #963f2e; }
+.rsvp-status--pending { background: rgba(31, 42, 68, 0.08); color: var(--color-navy); }
 .metric { background: white; }
 .metric strong { color: var(--color-navy); display: block; font-family: var(--font-heading); font-size: 2.5rem; line-height: 1; }
 .summary-list { margin: 0; padding-left: 1rem; }
